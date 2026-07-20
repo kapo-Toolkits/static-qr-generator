@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# App runtime / generated output
+.preview.png
+qrcode.png
+qrcode.svg
+qrcode.pdf
+/output/
+/result/
+
+# Editors / OS
+.claude/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
