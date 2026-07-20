@@ -26,6 +26,10 @@
 
 ### დაყენება
 ```bash
+# PyPI-სტილის ინსტალაცია (ქმნის `qr` და `qr-gui` ბრძანებებს)
+pip install .
+
+# ან — მხოლოდ დამოკიდებულებები, პაკეტის ინსტალაციის გარეშე
 pip install -r requirements.txt
 ```
 
@@ -33,15 +37,19 @@ pip install -r requirements.txt
 
 **დესკტოპ აპი:**
 ```bash
-python app.py
+qr-gui              # ინსტალაციის შემდეგ
+python -m qrgen.app # ინსტალაციის გარეშე (რეპოს საქაღალდიდან)
 ```
 
 **ბრძანების ხაზიდან:**
 ```bash
-python cli.py "https://example.com" -o site.png
-python cli.py "Hello" -o code.svg --format svg
-python cli.py "Visit" -o card.pdf --format pdf --logo logo.png
-python cli.py --csv sample.csv --out-dir output --format png
+qr "https://example.com" -o site.png
+qr "Hello" -o code.svg --format svg
+qr "Visit" -o card.pdf --format pdf --logo logo.png
+qr --csv sample.csv --out-dir output --format png
+
+# ინსტალაციის გარეშე იგივე მუშაობს ასე:
+python -m qrgen.cli "https://example.com" -o site.png
 ```
 
 ### CSV ფორმატი
@@ -73,6 +81,10 @@ The data (URL/text) is encoded **directly inside** the QR — no external servic
 
 ### Install
 ```bash
+# PyPI-style install (adds the `qr` and `qr-gui` commands)
+pip install .
+
+# or — dependencies only, without installing the package
 pip install -r requirements.txt
 ```
 
@@ -80,15 +92,19 @@ pip install -r requirements.txt
 
 **Desktop app:**
 ```bash
-python app.py
+qr-gui               # after install
+python -m qrgen.app  # without install (from the repo root)
 ```
 
 **Command line:**
 ```bash
-python cli.py "https://example.com" -o site.png
-python cli.py "Hello" -o code.svg --format svg
-python cli.py "Visit" -o card.pdf --format pdf --logo logo.png
-python cli.py --csv sample.csv --out-dir output --format png
+qr "https://example.com" -o site.png
+qr "Hello" -o code.svg --format svg
+qr "Visit" -o card.pdf --format pdf --logo logo.png
+qr --csv sample.csv --out-dir output --format png
+
+# Without installing, the same works via:
+python -m qrgen.cli "https://example.com" -o site.png
 ```
 
 ### CSV format
@@ -106,12 +122,22 @@ Hello world,greeting
 
 ---
 
+## 🧪 ტესტები · Tests
+```bash
+pip install .[dev]   # ან: pip install pytest
+pytest
+```
+
 ## 📁 პროექტის სტრუქტურა · Project structure
 ```
-qr_core.py       — გენერაციის ბირთვი · generation core (PNG/SVG/PDF/logo/CSV)
-app.py           — Tkinter დესკტოპ აპი · desktop app
-cli.py           — ბრძანების ხაზის ინტერფეისი · command-line interface
+qrgen/
+  __init__.py    — საჯარო API · public API (generate_png / svg / pdf / from_csv)
+  core.py        — გენერაციის ბირთვი · generation core
+  cli.py         — ბრძანების ხაზი · CLI (entry point: `qr`)
+  app.py         — Tkinter GUI (entry point: `qr-gui`)
+tests/           — pytest ტესტები · pytest tests
 sample.csv       — ნიმუში მასობრივი გენერაციისთვის · batch-generation sample
+pyproject.toml   — პაკეტის კონფიგურაცია · packaging config
 requirements.txt — დამოკიდებულებები · dependencies
 ```
 

@@ -19,7 +19,7 @@ try:
 except (AttributeError, ValueError):
     pass
 
-import qr_core
+from . import core as qr_core
 
 
 def main(argv: list[str] | None = None) -> int:

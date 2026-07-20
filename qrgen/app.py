@@ -16,12 +16,13 @@ QR კოდის გენერატორი — დესკტოპ ა�
 from __future__ import annotations
 
 import os
+import tempfile
 import tkinter as tk
 from tkinter import colorchooser, filedialog, messagebox, ttk
 
 from PIL import Image, ImageTk
 
-import qr_core
+from . import core as qr_core
 
 
 class QRApp(tk.Tk):
@@ -142,7 +143,7 @@ class QRApp(tk.Tk):
             self.preview.config(image="", text="(ცარიელია)")
             return
         try:
-            tmp = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".preview.png")
+            tmp = os.path.join(tempfile.gettempdir(), "qrgen_preview.png")
             qr_core.generate_png(
                 data, tmp,
                 fill_color=self.fill_color.get(),
@@ -235,5 +236,10 @@ class QRApp(tk.Tk):
         return choice["v"]
 
 
-if __name__ == "__main__":
+def main() -> None:
+    """GUI entry point (`qr-gui` console script)."""
     QRApp().mainloop()
+
+
+if __name__ == "__main__":
+    main()
