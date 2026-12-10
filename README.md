@@ -1,7 +1,7 @@
 # QR გენერატორი · Static QR Generator
 
 <p>
-  <a href="https://github.com/ezdanapak/static-qr-generator/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/ezdanapak/static-qr-generator/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/kapo-Toolkits/static-qr-generator/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/kapo-Toolkits/static-qr-generator/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Python" src="https://img.shields.io/badge/Python-3.9%2B-blue?logo=python&logoColor=white">
   <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-green.svg">
   <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey">
